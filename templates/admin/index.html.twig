@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord admin{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1>Bienvenue, {{ admin.email }}</h1>
+
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <a href="{{ path('admin_user_index') }}" class="btn btn-primary w-100 mb-3">👤 Gérer les utilisateurs</a>
+                <a href="{{ path('admin_pharmacies') }}" class="btn btn-success w-100 mb-3">🏥 Gérer les pharmacies</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

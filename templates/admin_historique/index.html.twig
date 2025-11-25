@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h2>Historique des actions</h2>
+
+    <form method="get" class="mb-3">
+        <input type="text" name="q" class="form-control" placeholder="🔍 Rechercher dans l'historique..." value="{{ terme }}">
+    </form>
+
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Action</th>
+                <th>Entité</th>
+                <th>Cible</th>
+                <th>Utilisateur</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for h in historiques %}
+            <tr>
+                <td>{{ h.action|capitalize }}</td>
+                <td>{{ h.type }}</td>
+                <td>{{ h.targetName }}</td>
+                <td>{{ h.adminEmail }}</td>
+                <td>{{ h.createdAt ? h.createdAt|date('d/m/Y H:i') : '' }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5" class="text-center">Aucune action enregistrée.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('admin') }}" class="btn btn-secondary mt-2">↩️ Retour</a>
+{% endblock %}

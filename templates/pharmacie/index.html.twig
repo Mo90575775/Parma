@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pharmacies{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        #map {
+            height: 400px;
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container">
+
+        <h2 class="mt-4 mb-3">🔍 Trouver une pharmacie</h2>
+
+        <form method="get" action="{{ path('app_pharmacies') }}" class="row g-3 align-items-center">
+            <div class="col-auto">
+                <select name="type" class="form-select">
+                    <option value="">Toutes</option>
+                    <option value="garde" {% if app.request.get('type') == 'garde' %}selected{% endif %}>Pharmacies de garde</option>
+                    <option value="ouverte" {% if app.request.get('type') == 'ouverte' %}selected{% endif %}>Pharmacies ouvertes</option>
+                </select>
+            </div>
+
+            <div class="col-auto">
+                <input type="text" name="q" value="{{ app.request.get('q') }}" class="form-control" placeholder="Nom, Commune, ville, quartier...">
+            </div>
+
+            <div class="col-auto">
+                <button class="btn btn-success">🔍 Rechercher</button>
+            </div>
+        </form>
+
+        {% if pharmacies is not empty %}
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    {% for pharmacie in pharmacies %}
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ pharmacie.nomPhar }}</h5>
+                                <p class="card-text">
+                                    📍 {{ pharmacie.adressePhar }}, {{ pharmacie.quartier }}<br>
+                                    📞 {{ pharmacie.telephone }}<br>
+                                    🏙️ {{ pharmacie.ville }}
+                                </p>
+                                {% if pharmacie.garde %}
+                                    <span class="badge bg-success">En garde</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="col-md-6">
+                    <div id="map"></div>
+                </div>
+            </div>
+        {% else %}
+            <p class="mt-4">Aucune pharmacie trouvée.</p>
+        {% endif %}
+    </div>
+
+
+{% endblock %}

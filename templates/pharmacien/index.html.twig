@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1>Ousmane</h1>
+        <h2>Bienvenue sur le tableau de bord Pharmacien</h2>
+
+        <!-- Produits -->
+        <div class="col-md-4">
+            <div class="card text-bg-warning h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Produits</h5>
+                    <p class="card-text">Ajouter, modifier ou supprimer des produits en stock.</p>
+                    <a href="{{ path('pharmacien_produit_index') }}" class="btn btn-light btn-sm">Voir les produits</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

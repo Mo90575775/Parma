@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un compte {% endblock %}
+
+{% block body %}
+    <div class="container mt-5" style="max-width: 500px;">
+        <div class="text-center mb-4">
+            <h2>Créer un compte</h2>
+            <p>Remplissez ce formulaire pour vous inscrire sur la plateforme.</p>
+        </div>
+
+        {{ form_start(registrationForm) }}
+
+        <div class="mb-3">
+            {{ form_label(registrationForm.Prenom) }}
+            {{ form_widget(registrationForm.Prenom, {'attr': {'class': 'form-control'}}) }}
+        </div>
+        <div class="mb-3">
+            {{ form_label(registrationForm.Nom) }}
+            {{ form_widget(registrationForm.Nom, {'attr': {'class': 'form-control'}}) }}
+        </div>
+        <div class="mb-3">
+            {{ form_label(registrationForm.Adresse) }}
+            {{ form_widget(registrationForm.Adresse, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+
+        <div class="mb-3">
+            {{ form_label(registrationForm.email) }}
+            {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(registrationForm.email) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(registrationForm.plainPassword) }}
+            {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(registrationForm.plainPassword) }}
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Créer mon compte</button>
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+            </div>
+        {% endfor %}
+
+
+        {{ form_end(registrationForm) }}
+
+        <div class="text-center mt-3">
+            <a href="/login">J'ai déjà un compte</a>
+        </div>
+    </div>
+{% endblock %}

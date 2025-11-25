@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+    <form method="get" action="{{ path('admin_pharmacie_recherche') }}" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="q" class="form-control" placeholder="Nom ou quartier..." value="{{ terme }}">
+            <button class="btn btn-success" type="submit">Rechercher</button>
+        </div>
+    </form>
+
+    <div id="map" style="height: 500px;"></div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Recherche de Produits{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h2 class="mb-4">🔍 Rechercher un produit en pharmacie</h2>
+
+        <form method="get" action="{{ path('produits_recherche') }}" class="row g-3 mb-4">
+            <div class="col-md-9">
+                <input type="text" name="q" class="form-control" placeholder="Nom du produit, catégorie ou Pharmacie" value="{{ terme ?? '' }}">
+            </div>
+            <div class="col-md-3 text-end">
+                <button class="btn btn-success w-100">🔍 Rechercher</button>
+            </div>
+        </form>
+
+        {% if terme is defined and terme is not empty %}
+            {% if produits is not empty %}
+                <table class="table table-bordered table-hover table-striped">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Nom du produit</th>
+                            <th>Catégorie</th>
+                            <th>Prix (FCFA)</th>
+                            <th>Pharmacie</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for produit in produits %}
+                            <tr>
+                                <td>{{ produit.nomProduit }}</td>
+                                <td>{{ produit.categorie }}</td>
+                                <td>{{ produit.prix }}</td>
+                                <td>{{ produit.pharmacie.nomPhar }}</td>
+                                <td>{{ produit.stock }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="alert alert-warning mt-4">
+                    Aucun produit trouvé pour votre recherche.
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+{% endblock %}

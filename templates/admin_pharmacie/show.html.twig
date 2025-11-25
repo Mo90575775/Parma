@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h2>{{ pharmacie.nomPhar }}</h2>
+    <ul>
+        <li><strong>Quartier :</strong> {{ pharmacie.quartier }}</li>
+        <li><strong>Localisation :</strong> {{ pharmacie.localisation }}</li>
+        <li><strong>Contact :</strong> {{ pharmacie.contact }}</li>
+        <li><strong>De garde :</strong> {{ pharmacie.isGarde ? 'Oui' : 'Non' }}</li>
+        <li><strong>Latitude :</strong> {{ pharmacie.latitude }}</li>
+        <li><strong>Longitude :</strong> {{ pharmacie.longitude }}</li>
+    </ul>
+    <a href="{{ path('admin_pharmacie_edit', {'id': pharmacie.id}) }}" class="btn btn-primary">✏️ Modifier</a>
+    <a href="{{ path('admin_pharmacie_index') }}" class="btn btn-secondary">↩️ Retour</a>
+{% endblock %}

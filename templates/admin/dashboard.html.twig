@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1 class="mb-4">Farouk</h1>
+        <h2 class="mb-4"> <?= htmlspecialchars($_SESSION['User']['email']) ?> Bienvenue dans interface Administrateur </h2>
+
+        <div class="row g-4">
+            <!-- Utilisateurs -->
+            <div class="col-md-4">
+                <div class="card text-bg-primary h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Utilisateurs</h5>
+                        <p class="card-text">Gérer les pharmaciens et administrateurs.</p>
+                        <a href="{{ path('admin_user_index') }}" class="btn btn-light">Voir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pharmacies -->
+            <div class="col-md-4">
+                <div class="card text-bg-success h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Pharmacies</h5>
+                        <p class="card-text">Lister et gérer les pharmacies enregistrées.</p>
+                        <a href="{{ path('admin_pharmacie_index') }}" class="btn btn-light">Voir</a>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Historique -->
+            <div class="col-md-4">
+                <div class="card text-bg-success h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Historique</h5>
+                        <p class="card-text">Verification des historiques.</p>
+                        <a href="{{ path('admin_historique_index') }}" class="btn btn-light">Voir</a>
+                    </div>
+                </div>
+            </div>
+
+            
+
+
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h2>{{ pharmacie is defined ? 'Modifier' : 'Ajouter' }} une pharmacie</h2>
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button class="btn btn-success mt-3">{{ pharmacie is defined ? 'Mettre à jour' : 'Enregistrer' }}</button>
+    {{ form_end(form) }}
+    <a href="{{ path('admin_pharmacie_index') }}" class="btn btn-secondary mt-2">↩️ Retour</a>
+{% endblock %}

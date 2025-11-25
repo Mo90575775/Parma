@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Carte des Pharmacies{% endblock %}
+
+{% block body %}
+    <h2 class="mb-3">🗺️ Carte des pharmacies</h2>
+
+    <!-- FILTRE PAR QUARTIER -->
+    <div class="mb-3">
+        <label for="filtreQuartier" class="form-label">Filtrer par quartier :</label>
+        <select id="filtreQuartier" class="form-select">
+            <option value="tous">Tous les quartiers</option>
+            {% for quartier in quartiers %}
+                {% if quartier %}
+                    <option value="{{ quartier }}">{{ quartier }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- CARTE -->
+    <div id="map" style="height: 500px;"></div>
+
+    <script>
+        const map = L.map('map').setView([13.5128, 2.1126], 6); // Niger
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        // Toutes les pharmacies
+        const pharmacies = [
+            {% for p in pharmacies %}
+            {
+                lat: {{ p.latidude }},
+                lng: {{ p.longitude }},
+                quartier: "{{ p.quartier|e('js') }}",
+                nom: "{{ p.nomPhar|e('js') }}",
+                adresse: "{{ p.adressePhar|e('js') }}"
+            },
+            {% endfor %}
+        ];
+
+        const markers = [];
+
+        function afficherMarkers(quartier) {
+            markers.forEach(m => map.removeLayer(m)); // nettoyer
+
+            pharmacies.forEach(pharmacie => {
+                if (quartier === "tous" || pharmacie.quartier === quartier) {
+                    const marker = L.marker([pharmacie.lat, pharmacie.lng])
+                        .addTo(map)
+                        .bindPopup(`<b>${pharmacie.nom}</b><br>${pharmacie.adresse}`);
+                    markers.push(marker);
+                }
+            });
+        }
+
+        // Affichage initial
+        afficherMarkers("tous");
+
+        // Changement de quartier
+        document.getElementById('filtreQuartier').addEventListener('change', function () {
+            afficherMarkers(this.value);
+        });
+    </script>
+{% endblock %}
+

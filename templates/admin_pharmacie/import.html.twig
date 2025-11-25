@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Import Pharmacies CSV{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h2>📥 Importer des pharmacies via un fichier CSV</h2>
+
+        {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+            {{ form_row(form.fichier) }}
+            <button class="btn btn-success mt-2">📁 Importer</button>
+        {{ form_end(form) }}
+
+        <a href="{{ path('admin_pharmacie_index') }}" class="btn btn-secondary mt-3">↩️ Retour</a>
+    </div>
+{% endblock %}

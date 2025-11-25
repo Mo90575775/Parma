@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        .hero-banner {
+            background: url('{{ asset('images/0.png') }}') no-repeat center center;
+            background-size: cover;
+            padding: 150px 20px;
+            border-radius: 10px;
+            color: black;
+            
+        }
+
+        .hero-banner h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <div class="hero-banner text-center mb-5">
+            <h1>Bienvenue sur la plateforme Lafiyata</h1>
+            <p>Consultez les pharmacies de garde et la disponibilité des produits en temps réel.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">Pharmacies de garde</h5>
+                        <p class="card-text">Trouvez facilement les pharmacies de garde ouvertes dans votre quartier.</p>
+                        <a href="{{ path('app_pharmacies') }}" class="btn btn-light">Voir</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">Disponibilité des produits</h5>
+                        <p class="card-text">Vérifiez la présence d’un produit dans une officine avant de vous déplacer.</p>
+                        <a href="{{ path('app_produits') }}" class="btn btn-light">Voir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

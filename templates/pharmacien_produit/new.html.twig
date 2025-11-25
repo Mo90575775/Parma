@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un Produit{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h2>➕ Ajouter un produit</h2>
+        {% include 'pharmacien_produit/_form.html.twig' with {'form': form} %}
+        <a href="{{ path('pharmacien_produit_index') }}" class="btn btn-secondary mt-3">↩️ Retour</a>
+    </div>
+{% endblock %}
